@@ -30,6 +30,11 @@ MVCモデルおよびDAOパターンを採用し、画面表示（JSP）、制�
 - ResultServlet
 - TopServlet
 2. Model
+- Animal
+- Choice
+- Diagnosis
+- Question
+- User
 3. DAO
 - AnimalDAO
 - ChoiceDAO
