@@ -41,6 +41,12 @@ MVCモデルおよびDAOパターンを採用し、画面表示（JSP）、制�
 - DiagnosisDAO
 - QuestionDAO
 - UserDAO
+4. JSP
+- login
+- top
+- question
+- result
+
 ### データベース構成
 - users：ユーザー情報
 - questions：診断用の質問マスタ
