@@ -62,8 +62,7 @@ MVCモデルおよびDAOパターンを採用し、画面表示（JSP）、制�
 
 ## 🚀 環境構築・実行手順
 1. リポジトリのクローン
-
-git clone https://github.com/take4take1/My_Kemonomieru.git
+>git clone https://github.com/take4take1/My_Kemonomieru.git
 
 2. データベースのセットアップ
 - MySQLを起動し、データベースを作成します。
