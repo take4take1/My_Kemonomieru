@@ -5,7 +5,8 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -114,8 +115,8 @@ public class DiagnosisDAO {
 				+ "USER_ID, ANIMAL_ID, "
 				+ "ANSWER1, ANSWER2, ANSWER3, "
 				+ "SCORE1, SCORE2, SCORE3, "
-				+ "TOTAL_SCORE"
-				+ ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+				+ "TOTAL_SCORE, DIAGNOSED_AT"
+				+ ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
 		Connection conn = null;
 		try {
@@ -132,6 +133,13 @@ public class DiagnosisDAO {
 				pStmt.setInt(7, diagnosis.getScore2());
 				pStmt.setInt(8, diagnosis.getScore3());
 				pStmt.setInt(9, diagnosis.getTotalScore());
+				
+				// 日本時間で診断日時を取得
+				LocalDateTime diagnosedAt =
+				        LocalDateTime.now(ZoneId.of("Asia/Tokyo"));
+
+				// 診断日時をデータベースに登録
+				pStmt.setObject(10, diagnosedAt);
 
 				int affected = pStmt.executeUpdate();
 				if (affected == 0) {
@@ -305,9 +313,12 @@ public class DiagnosisDAO {
 		d.setScore3(rs.getInt("SCORE3"));
 		d.setTotalScore(rs.getInt("TOTAL_SCORE"));
 
-		Timestamp ts = rs.getTimestamp("DIAGNOSED_AT");
-		if (ts != null) {
-			d.setDiagnosedAt(ts.toLocalDateTime());
+		// DATETIME型の診断日時をそのまま取得
+		LocalDateTime diagnosedAt =
+		        rs.getObject("DIAGNOSED_AT", LocalDateTime.class);
+
+		if (diagnosedAt != null) {
+		    d.setDiagnosedAt(diagnosedAt);
 		}
 
 		d.setAnimalName(rs.getString("ANIMAL_NAME"));
