@@ -73,7 +73,7 @@ git clone https://github.com/your-username/kemonomieru.git
 3. アプリケーションの起動
 - Eclipseに動的Webプロジェクトとしてインポートします。
 - 文字コードが UTF-8 に設定されていることを確認します。
-- Tomcatサーバーにデプロイして起動し、ブラウザで http://localhost:8080/kemonomieru/ にアクセスします。
+- Tomcatサーバーにデプロイして起動し、ブラウザで https://16.208.179.149/kemonoMieru/ にアクセスします。
 
 ## 📄 ドキュメント
 本プロジェクトでは、実装とあわせて以下の設計ドキュメントを作成しています。
