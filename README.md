@@ -2,7 +2,7 @@
 
 いくつかの質問に答えるだけで、あなたの性格やタイプにぴったりな動物を診断するWebアプリケーションです。
 
-![QRコード](./qrcode.png)<img src="./qrcode.png" alt="QRコード" width="100">
+<img src="./qrcode.png" alt="QRコード" width="200">
 
 接続用URL：https://16.208.179.149/kemonoMieru/
 
